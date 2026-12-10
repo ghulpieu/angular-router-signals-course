@@ -1,0 +1,59 @@
+<header class="top-nav">
+  <div class="nav-inner">
+    <a class="nav-brand">
+      <ng-logo class="brand-icon" [size]="28" />
+      <span class="brand-text">Angular Router In Depth (Signals Edition)</span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a class="nav-link">
+          <span class="material-icons">grid_view</span>
+          Courses
+        </a>
+      </li>
+      <li>
+        <a class="nav-link">
+          <span class="material-icons">info</span>
+          About
+        </a>
+      </li>
+      @if (auth.isLoggedOut()) {
+        <li>
+          <a class="nav-link">
+            <span class="material-icons">person</span>
+            Login
+          </a>
+        </li>
+      }
+    </ul>
+
+    <div class="nav-actions">
+      @if (auth.isLoggedIn()) {
+        <a class="btn-icon" title="Helpdesk Chat">
+          <span class="material-icons">chat_bubble</span>
+        </a>
+      }
+      @if (auth.isLoggedIn()) {
+        <button class="btn-icon" title="Logout" type="button" (click)="logout()">
+          <span class="material-icons">logout</span>
+        </button>
+      }
+      @if (auth.user()) {
+        <div aria-label="Logged in" class="nav-avatar">
+          <ng-logo [size]="21" />
+        </div>
+      }
+    </div>
+  </div>
+</header>
+
+<!-- <messages />
+<loading />
+<confirm-dialog /> -->
+
+<main class="app-main">
+  <!-- router-outlet goes here -->
+</main>
+
+<dev-toolbar />
