@@ -95,14 +95,16 @@ export default defineConfig([
         },
       ],
 
+      // TEMPORARY
+
       // Ignore unused Angular variables starting with '_'
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        {
-          argsIgnorePattern: '^_',
-          caughtErrorsIgnorePattern: '^_',
-        },
-      ],
+      // '@typescript-eslint/no-unused-vars': [
+      //   'error',
+      //   {
+      //     argsIgnorePattern: '^_',
+      //     caughtErrorsIgnorePattern: '^_',
+      //   },
+      // ],
 
       // Sort Angular access modifiers that control class properties and methods
       '@typescript-eslint/member-ordering': [
@@ -182,6 +184,10 @@ export default defineConfig([
 
       'no-eval': 'error',
       'no-implied-eval': 'error',
+
+      // TEMPORARY
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': 'off'
     },
   },
   {

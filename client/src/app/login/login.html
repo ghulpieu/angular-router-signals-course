@@ -1,0 +1,48 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <ng-logo class="login-logo" [size]="56" />
+      <h1 class="login-title">Welcome back</h1>
+      <p class="login-subtitle">Sign in to your Angular University account</p>
+    </div>
+
+    <form class="login-form" (submit)="login(); $event.preventDefault()">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input
+          autocomplete="email"
+          class="form-control"
+          id="email"
+          placeholder="you@example.com"
+          type="email"
+          [class.error]="loginForm.email().touched() && loginForm.email().errors().length"
+          [formField]="loginForm.email"
+        />
+        @if (loginForm.email().touched() && loginForm.email().errors().length) {
+          <span class="field-error">{{ loginForm.email().errors()[0].message }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          autocomplete="current-password"
+          class="form-control"
+          id="password"
+          placeholder="••••••••"
+          type="password"
+          [class.error]="loginForm.password().touched() && loginForm.password().errors().length"
+          [formField]="loginForm.password"
+        />
+        @if (loginForm.password().touched() && loginForm.password().errors().length) {
+          <span class="field-error">{{ loginForm.password().errors()[0].message }}</span>
+        }
+      </div>
+
+      <button class="btn btn-primary login-btn" type="submit" [disabled]="loginForm().invalid()">
+        <span class="material-icons">login</span>
+        Sign in
+      </button>
+    </form>
+  </div>
+</div>

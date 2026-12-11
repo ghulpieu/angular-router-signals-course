@@ -1,0 +1,33 @@
+<div class="courses-grid">
+  @for (course of courses(); track course.id; let i = $index) {
+    <article class="course-card">
+      <a class="card-image-link">
+        <img
+          class="card-image"
+          height="287"
+          priority="i < 8"
+          width="510"
+          [alt]="course.description"
+          [ngSrc]="course.iconUrl"
+        />
+        <span class="card-category" [class.advanced]="course.category === 'ADVANCED'">
+          {{ course.category === 'ADVANCED' ? 'Advanced' : 'Beginner' }}
+        </span>
+      </a>
+      <div class="card-body">
+        <h3 class="card-title">{{ course.description }}</h3>
+        <p class="card-description">{{ course.longDescription }}</p>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-primary btn-sm">
+          <span class="material-icons">play_arrow</span>
+          View Course
+        </a>
+        <a class="btn btn-ghost btn-sm">
+          <span class="material-icons">edit</span>
+          Edit
+        </a>
+      </div>
+    </article>
+  }
+</div>

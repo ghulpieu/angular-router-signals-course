@@ -1,0 +1,48 @@
+@if (lesson(); as lesson) {
+  <div class="lesson-detail">
+    <a class="back-link">
+      <span aria-hidden="true" class="material-icons">arrow_back</span>
+      Back to Lessons
+    </a>
+
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <span class="lesson-number">Lesson {{ lesson.seqNo }}</span>
+        <h2 class="lesson-title">{{ lesson.description }}</h2>
+        <div class="lesson-header-row">
+          <span class="lesson-duration">
+            <span aria-hidden="true" class="material-icons">schedule</span>
+            {{ lesson.duration }}
+          </span>
+          <button
+            class="btn-reload"
+            title="Reload lesson data"
+            type="button"
+            (click)="reloadLesson()"
+          >
+            <span class="material-icons">refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="video-wrapper">
+        @if (lesson.first === false) {
+          <a class="nav-btn prev" title="Previous lesson">
+            <span aria-hidden="true" class="material-icons">chevron_left</span>
+          </a>
+        }
+
+        <div class="video-container">
+          <video-placeholder />
+          <p class="video-title">{{ lesson.description }}</p>
+        </div>
+
+        @if (lesson.last === false) {
+          <a class="nav-btn next" title="Next lesson">
+            <span aria-hidden="true" class="material-icons">chevron_right</span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+}
