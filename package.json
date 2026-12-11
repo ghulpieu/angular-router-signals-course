@@ -4,7 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "pnpm --filter ./client start",
     "server": "pnpm --filter ./server server",
+    "verify": "pnpm --filter ./client verify",
+    "client:start": "pnpm --filter ./client start",
+    "client:lint": "pnpm --filter ./client lint",
+    "client:verify": "pnpm --filter ./client verify",
+    "client:test": "pnpm --filter ./client test",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
