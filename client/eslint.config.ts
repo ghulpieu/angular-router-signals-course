@@ -95,16 +95,14 @@ export default defineConfig([
         },
       ],
 
-      // TEMPORARY
-
       // Ignore unused Angular variables starting with '_'
-      // '@typescript-eslint/no-unused-vars': [
-      //   'error',
-      //   {
-      //     argsIgnorePattern: '^_',
-      //     caughtErrorsIgnorePattern: '^_',
-      //   },
-      // ],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+        },
+      ],
 
       // Sort Angular access modifiers that control class properties and methods
       '@typescript-eslint/member-ordering': [
@@ -184,10 +182,6 @@ export default defineConfig([
 
       'no-eval': 'error',
       'no-implied-eval': 'error',
-
-      // TEMPORARY
-      'no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-vars': 'off'
     },
   },
   {
@@ -213,18 +207,8 @@ export default defineConfig([
       '@angular-eslint/template/cyclomatic-complexity': ['warn', { maxComplexity: 10 }],
       '@angular-eslint/template/eqeqeq': 'error',
       '@angular-eslint/template/prefer-control-flow': 'error',
-      //'@angular-eslint/template/prefer-ngsrc': 'warn',
       '@angular-eslint/template/prefer-ngsrc': 'off',
-      // '@angular-eslint/template/no-restricted-syntax': [
-      //   'warn', 
-      //   {
-      //   selector:
-      //     'Element[name="img"] > :matches(TextAttribute[name="src"][value=/\\.(jpe?g|png|webp|avif)$/i], BoundAttribute[name="src"][value.source=/\\.(jpe?g|png|webp|avif)/i])',
-      //   message:
-      //     'Use ngSrc or [ngSrc] instead of src for raster images (.jpg, .png, .webp, .avif).',
-      //   },
-      // ],
-        'no-restricted-syntax': [
+      'no-restricted-syntax': [
         'warn',
         {
           // Matches static src="..." unless it ends with .svg (or has query params after .svg)
