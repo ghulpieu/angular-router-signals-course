@@ -20,4 +20,11 @@ export const coursesRoutes: Routes = [
       course: courseResolver,
     },
   },
+  {
+    path: ':courseUrl',
+    loadComponent: () => import('./course/course').then((m) => m.Course),
+    resolve: {
+      course: courseResolver,
+    },
+  },
 ];
