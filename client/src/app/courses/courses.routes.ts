@@ -8,4 +8,16 @@ import { lessonDetailResolver } from './services/lesson-detail-resolver';
 import { LessonProgressService } from './services/lesson-progress-service';
 import { lessonsResolver } from './services/lessons-resolver';
 
-export const coursesRoutes: Routes = [];
+export const coursesRoutes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./home/home').then((m) => m.Home),
+  },
+  {
+    path: 'edit-course/:courseUrl',
+    loadComponent: () => import('./course-edit/course-edit').then((m) => m.CourseEdit),
+    resolve: {
+      course: courseResolver,
+    },
+  },
+];

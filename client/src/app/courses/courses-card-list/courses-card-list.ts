@@ -8,7 +8,7 @@ import { ICourse } from '../model/course';
   selector: 'courses-card-list',
   templateUrl: './courses-card-list.html',
   styleUrls: ['./courses-card-list.scss'],
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, RouterLink],
 })
 export class CoursesCardList {
   readonly courses = input<ICourse[]>([]);

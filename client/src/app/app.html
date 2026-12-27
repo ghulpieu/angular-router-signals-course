@@ -7,7 +7,12 @@
 
     <ul class="nav-links" routerLinkActive="active">
       <li>
-        <a class="nav-link">
+        <a
+          class="nav-link"
+          routerLink="/courses"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
           <span class="material-icons">grid_view</span>
           Courses
         </a>
@@ -48,9 +53,9 @@
   </div>
 </header>
 
-<!-- <messages />
-<loading />
-<confirm-dialog /> -->
+<messages />
+<loading [detectRoutingOngoing]="true" />
+<confirm-dialog />
 
 <main class="app-main">
   <router-outlet />

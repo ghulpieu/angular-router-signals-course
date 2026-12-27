@@ -1,4 +1,4 @@
-import { Component, inject, input, linkedSignal } from '@angular/core';
+import { Component, effect, inject, input, linkedSignal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 
@@ -21,13 +21,22 @@ export class CourseEdit implements IConfirmRouteExit {
     longDescription: this.course().longDescription,
   }));
 
+  protected readonly course = input.required<ICourse>();
+
   protected readonly courseForm = form(this.model, (s) => {
     required(s.description, { message: 'Description is required' });
     required(s.category, { message: 'Category is required' });
     required(s.longDescription, { message: 'Long description is required' });
   });
 
-  readonly course = input.required<ICourse>();
+  readonly courseUrl = input<string>();
+  readonly mode = input<'edit' | 'create'>();
+  constructor() {
+    effect(() => {
+      console.log('Course URL:', this.courseUrl());
+      console.log('Mode query param:', this.mode());
+    });
+  }
 
   hasUnsavedChanges(): boolean {
     return (
