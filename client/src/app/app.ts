@@ -1,5 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { isActive, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  isActive,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterLinkWithHref,
+  RouterOutlet,
+} from '@angular/router';
 
 import { AuthService } from './services/auth-service';
 import { ConfirmDialog } from './shared/confirm-dialog/confirm-dialog';
@@ -12,7 +19,16 @@ import { NgLogo } from './shared/ng-logo/ng-logo';
   selector: 'root',
   templateUrl: './app.html',
   styleUrls: ['./app.scss'],
-  imports: [Messages, Loading, ConfirmDialog, NgLogo, DevToolbar, RouterOutlet],
+  imports: [
+    Messages,
+    Loading,
+    ConfirmDialog,
+    NgLogo,
+    DevToolbar,
+    RouterOutlet,
+    RouterLinkWithHref,
+    RouterLinkActive,
+  ],
 })
 export class App {
   readonly auth: AuthService = inject(AuthService);
