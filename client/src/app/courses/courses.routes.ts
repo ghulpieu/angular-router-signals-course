@@ -34,6 +34,13 @@ export const coursesRoutes: Routes = [
           lessons: lessonsResolver,
         },
       },
+      {
+        path: 'lessons/:lessonSeqNo',
+        loadComponent: () => import('./lesson/lesson-detail').then((m) => m.LessonDetail),
+        resolve: {
+          lesson: lessonDetailResolver,
+        },
+      },
     ],
   },
 ];

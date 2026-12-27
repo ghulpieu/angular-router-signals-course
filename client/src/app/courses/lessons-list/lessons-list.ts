@@ -8,7 +8,7 @@ import { LessonProgressService } from '../services/lesson-progress-service';
   selector: 'lessons-list',
   templateUrl: './lessons-list.html',
   styleUrls: ['./lessons-list.scss'],
-  imports: [],
+  imports: [RouterLink],
 })
 export class LessonsList implements OnDestroy {
   protected readonly progress = inject(LessonProgressService);

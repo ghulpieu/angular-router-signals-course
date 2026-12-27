@@ -10,7 +10,7 @@ import { LessonProgressService } from '../services/lesson-progress-service';
   selector: 'lesson',
   templateUrl: './lesson-detail.html',
   styleUrls: ['./lesson-detail.scss'],
-  imports: [VideoPlaceholder],
+  imports: [VideoPlaceholder, RouterLink],
 })
 export class LessonDetail implements OnDestroy {
   private readonly title = inject(Title);
