@@ -26,5 +26,14 @@ export const coursesRoutes: Routes = [
     resolve: {
       course: courseResolver,
     },
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./lessons-list/lessons-list').then((m) => m.LessonsList),
+        resolve: {
+          lessons: lessonsResolver,
+        },
+      },
+    ],
   },
 ];

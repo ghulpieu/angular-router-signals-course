@@ -14,7 +14,7 @@ export interface ICourseOutletData {
   selector: 'course',
   templateUrl: './course.html',
   styleUrls: ['./course.scss'],
-  imports: [NgOptimizedImage, RouterLink],
+  imports: [NgOptimizedImage, RouterLink, RouterOutlet],
 })
 export class Course implements OnDestroy {
   private readonly title = inject(Title);
