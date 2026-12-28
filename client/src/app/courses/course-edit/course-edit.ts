@@ -1,5 +1,6 @@
 import { Component, effect, inject, input, linkedSignal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
+import { Router } from '@angular/router';
 
 import { IConfirmRouteExit } from '../../shared/confirm-dialog/confirm-route-exit';
 import { ICourse } from '../model/course';
@@ -13,6 +14,7 @@ import { CoursesService } from '../services/courses-service';
 })
 export class CourseEdit implements IConfirmRouteExit {
   private readonly coursesService = inject(CoursesService);
+  private readonly router = inject(Router);
 
   protected readonly model = linkedSignal(() => ({
     description: this.course().description,
@@ -47,7 +49,9 @@ export class CourseEdit implements IConfirmRouteExit {
     });
   }
 
-  cancel(): void {
-    /* empty */
+  async cancel(): Promise<void> {
+    await this.router.navigate(['/courses'], {
+      info: { skipConfirm: true },
+    });
   }
 }
