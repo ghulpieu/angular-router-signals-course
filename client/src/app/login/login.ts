@@ -29,7 +29,9 @@ export class Login {
   async login(): Promise<void> {
     await submit(this.loginForm, async () => {
       await this.auth.login(this.model().email, this.model().password);
-      await this.router.navigateByUrl('/courses');
+      const { returnUrl } = this.router.lastSuccessfulNavigation()?.extras.state ?? {};
+      console.log('returnUrl:', returnUrl);
+      await this.router.navigateByUrl(returnUrl, { replaceUrl: true });
     });
   }
 }
