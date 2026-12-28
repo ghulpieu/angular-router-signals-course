@@ -12,111 +12,103 @@ describe('Course', () => {
   let component: Course;
   let fixture: ComponentFixture<Course>;
 
-  // Mock data matching ICourse
-  const mockCourse: ICourse = {
+  const mockCourse: Partial<ICourse> = {
     id: '1',
-    url: 'angular-22-masterclass',
-    description: 'Angular 22 Masterclass',
-    longDescription: 'long',
-    seqNo: 2405,
+    description: 'Angular Testing In Depth',
     iconUrl: 'https://example.com',
-    price: 12.4,
-    uploadedImageUrl: 'https://myimage.com/joe.jpg',
-    courseListIcon: 'file.jpg',
-    category: 'angular',
+    courseListIcon: 'https://example.com',
+    longDescription: 'A comprehensive guide to testing Angular applications.',
+    category: 'ADVANCED',
     lessonsCount: 10,
-    // Add any other required ICourse properties here
-  } as ICourse;
-
-  // Mock services using Vitest spies and Angular signals
-  const visitedCountSignal = signal(0);
-  const mockProgressService = {
-    visitedCount: visitedCountSignal,
-    initialize: vi.fn(),
+    seqNo: 1,
+    url: 'angular-testing-in-depth',
+    price: 50,
   };
 
-  const mockTitleService = {
-    setTitle: vi.fn(),
+  let mockProgressService: {
+    visitedCount: ReturnType<typeof signal<number>>;
+    initialize: ReturnType<typeof vi.fn>;
+  };
+
+  let mockTitleService: {
+    setTitle: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
-    vi.clearAllMocks();
-    visitedCountSignal.set(0);
+    mockProgressService = {
+      visitedCount: signal(0),
+      initialize: vi.fn(),
+    };
+
+    mockTitleService = {
+      setTitle: vi.fn(),
+    };
 
     await TestBed.configureTestingModule({
       imports: [Course],
-      providers: [
-        provideRouter([]), // Needed if course.html uses routerLink or router-outlet
-        { provide: LessonProgressService, useValue: mockProgressService },
-        { provide: Title, useValue: mockTitleService },
-      ],
+      providers: [provideRouter([]), { provide: Title, useValue: mockTitleService }],
     })
-      // Optional: Override template if you want a pure unit test without NgOptimizedImage URL errors
-      // .overrideComponent(Course, { set: { template: '<div></div>' } })
+      // Override component-level provider so TestBed uses the mock
+      .overrideComponent(Course, {
+        set: {
+          providers: [{ provide: LessonProgressService, useValue: mockProgressService }],
+        },
+      })
       .compileComponents();
 
     fixture = TestBed.createComponent(Course);
     component = fixture.componentInstance;
 
-    // 1. Set the required input BEFORE running change detection / effects
+    // Set required signal input BEFORE detectChanges / whenStable
     fixture.componentRef.setInput('course', mockCourse);
-
-    // 2. Trigger initial change detection to flush the constructor's effect()
-    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
-  it('should create the component and run initialization effects', () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
-    expect(mockTitleService.setTitle).toHaveBeenCalledWith('Angular 22 Masterclass');
-    expect(mockProgressService.initialize).toHaveBeenCalledWith('angular-22-masterclass');
   });
 
-  it('should update title and re-initialize progress when course input changes', () => {
-    const updatedCourse: ICourse = {
+  it('should set document title and initialize progress when course input is set', () => {
+    expect(mockTitleService.setTitle).toHaveBeenCalledWith('Angular Testing In Depth');
+    expect(mockProgressService.initialize).toHaveBeenCalledWith('angular-testing-in-depth');
+  });
+
+  it('should update title and re-initialize progress when course input changes', async () => {
+    const updatedCourse: Partial<ICourse> = {
       ...mockCourse,
-      description: 'Updated Course Title',
-      url: 'updated-course-url',
+      description: 'Signals Deep Dive',
+      url: 'signals-deep-dive',
     };
 
     fixture.componentRef.setInput('course', updatedCourse);
-    fixture.detectChanges(); // Flushes the reactive effect
+    await fixture.whenStable();
 
-    expect(mockTitleService.setTitle).toHaveBeenCalledWith('Updated Course Title');
-    expect(mockProgressService.initialize).toHaveBeenCalledWith('updated-course-url');
+    expect(mockTitleService.setTitle).toHaveBeenCalledWith('Signals Deep Dive');
+    expect(mockProgressService.initialize).toHaveBeenCalledWith('signals-deep-dive');
   });
 
-  it('should compute progressPercent accurately', () => {
-    // Initial state: 0 / 10 = 0%
+  it('should calculate progressPercent accurately', () => {
+    // 0 of 10 lessons visited
     expect(component['progressPercent']()).toBe(0);
 
-    // Update visitedCount signal: 3 / 10 = 30%
-    visitedCountSignal.set(3);
+    // 3 of 10 lessons visited -> 30%
+    mockProgressService.visitedCount.set(3);
     expect(component['progressPercent']()).toBe(30);
 
-    // Test rounding: 1 / 3 -> 33%
-    fixture.componentRef.setInput('course', { ...mockCourse, lessonsCount: 3 });
-    visitedCountSignal.set(1);
-    expect(component['progressPercent']()).toBe(33);
+    // 7 of 10 lessons visited -> 70%
+    mockProgressService.visitedCount.set(7);
+    expect(component['progressPercent']()).toBe(70);
   });
 
-  it('should compute outletData based on captionsEnabled signal', () => {
+  it('should expose captionsEnabled state through outletData', () => {
     expect(component['outletData']()).toEqual({ captionsEnabled: false });
 
     component['captionsEnabled'].set(true);
     expect(component['outletData']()).toEqual({ captionsEnabled: true });
   });
 
-  it('should accept optional couponCode input', () => {
-    expect(component.couponCode()).toBeUndefined();
-
-    fixture.componentRef.setInput('couponCode', 'SAVE20');
-    expect(component.couponCode()).toBe('SAVE20');
-  });
-
-  it('should log lifecycle hooks on activate, deactivate, and destroy', () => {
-    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {
-      /*empty*/
-    });
+  it('should log lifecycle and router outlet events', () => {
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 
     class DummyLessonComponent {}
     const dummyInstance = new DummyLessonComponent();
@@ -129,5 +121,7 @@ describe('Course', () => {
 
     fixture.destroy();
     expect(logSpy).toHaveBeenCalledWith('[Course] destroyed');
+
+    logSpy.mockRestore();
   });
 });

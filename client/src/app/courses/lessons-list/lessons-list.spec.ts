@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { LessonProgressService } from '../services/lesson-progress-service';
 import { LessonsList } from './lessons-list';
 
 describe('LessonsList', () => {
@@ -9,6 +10,7 @@ describe('LessonsList', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LessonsList],
+      providers: [LessonProgressService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LessonsList);
