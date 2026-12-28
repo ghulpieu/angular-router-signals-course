@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 import { authGuard, authGuardChild } from '../services/auth-guard';
 import { canLoadAuthGuard } from '../services/can-load-auth-guard';
+import { confirmExitGuard } from '../services/confirm-exit-guard';
 import { featureFlagGuard } from '../services/feature-flag-guard';
 import { courseResolver } from './services/course-resolver';
 import { lessonDetailResolver } from './services/lesson-detail-resolver';
@@ -20,6 +21,7 @@ export const coursesRoutes: Routes = [
       course: courseResolver,
     },
     canActivate: [authGuard],
+    canDeactivate: [confirmExitGuard],
   },
   {
     path: ':courseUrl',

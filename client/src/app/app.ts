@@ -42,6 +42,6 @@ export class App {
   }
 
   logout(): void {
-    this.auth.logout();
+    void this.auth.logout();
   }
 }

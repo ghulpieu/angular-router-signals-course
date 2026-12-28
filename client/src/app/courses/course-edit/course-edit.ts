@@ -1,6 +1,5 @@
 import { Component, effect, inject, input, linkedSignal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import { Router } from '@angular/router';
 
 import { IConfirmRouteExit } from '../../shared/confirm-dialog/confirm-route-exit';
 import { ICourse } from '../model/course';
@@ -39,11 +38,7 @@ export class CourseEdit implements IConfirmRouteExit {
   }
 
   hasUnsavedChanges(): boolean {
-    return (
-      this.courseForm.description().dirty() ||
-      this.courseForm.category().dirty() ||
-      this.courseForm.longDescription().dirty()
-    );
+    return this.courseForm().dirty();
   }
 
   save(): void {
