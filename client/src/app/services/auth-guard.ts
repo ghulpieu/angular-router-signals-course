@@ -1,7 +1,16 @@
 import { inject } from '@angular/core';
-import { CanActivateChildFn, CanActivateFn, RedirectCommand, Router } from '@angular/router';
+import { CanActivateChildFn, CanActivateFn, Router, UrlTree } from '@angular/router';
 
 import { AuthService } from './auth-service';
 
-export const authGuard: CanActivateFn = () => true;
-export const authGuardChild: CanActivateChildFn = () => true;
+const checkAuthenticated = (): true | UrlTree => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  if (auth.isLoggedIn()) return true;
+
+  return router.parseUrl('/login');
+};
+
+export const authGuard: CanActivateFn = () => checkAuthenticated();
+export const authGuardChild: CanActivateChildFn = () => checkAuthenticated();

@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Service, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { IUser } from '../model/user';
@@ -9,6 +10,7 @@ const AUTH_DATA = 'auth_data';
 @Service()
 export class AuthService {
   private http = inject(HttpClient);
+  private router = inject(Router);
 
   private readonly _user = signal<IUser | null>(null);
 
@@ -29,8 +31,9 @@ export class AuthService {
     localStorage.setItem(AUTH_DATA, JSON.stringify(user));
   }
 
-  logout(): void {
+  async logout(): Promise<void> {
     this._user.set(null);
     localStorage.removeItem(AUTH_DATA);
+    await this.router.navigateByUrl('/login');
   }
 }

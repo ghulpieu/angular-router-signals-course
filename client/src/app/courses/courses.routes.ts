@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuardChild } from '../services/auth-guard';
+import { authGuard, authGuardChild } from '../services/auth-guard';
 import { canLoadAuthGuard } from '../services/can-load-auth-guard';
 import { featureFlagGuard } from '../services/feature-flag-guard';
 import { courseResolver } from './services/course-resolver';
@@ -19,6 +19,7 @@ export const coursesRoutes: Routes = [
     resolve: {
       course: courseResolver,
     },
+    canActivate: [authGuard],
   },
   {
     path: ':courseUrl',
@@ -26,6 +27,8 @@ export const coursesRoutes: Routes = [
     resolve: {
       course: courseResolver,
     },
+    canActivate: [authGuard],
+    canActivateChild: [authGuardChild],
     children: [
       {
         path: '',
