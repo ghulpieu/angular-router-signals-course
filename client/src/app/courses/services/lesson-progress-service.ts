@@ -1,8 +1,8 @@
 import { HttpClient, httpResource } from '@angular/common/http';
-import { computed, inject, Service, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-@Service()
+@Injectable()
 export class LessonProgressService {
   private readonly http = inject(HttpClient);
   private readonly courseUrl = signal('');
@@ -13,6 +13,10 @@ export class LessonProgressService {
 
   readonly visited = computed(() => new Set(this.progressResource.value() ?? []));
   readonly visitedCount = computed(() => this.visited().size);
+
+  constructor() {
+    console.log('[LessonProgressService] created');
+  }
 
   initialize(courseUrl: string): void {
     this.courseUrl.set(courseUrl);

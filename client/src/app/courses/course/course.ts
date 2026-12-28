@@ -14,6 +14,7 @@ export interface ICourseOutletData {
   selector: 'course',
   templateUrl: './course.html',
   styleUrls: ['./course.scss'],
+  providers: [LessonProgressService],
   imports: [NgOptimizedImage, RouterLink, RouterOutlet],
 })
 export class Course implements OnDestroy {
