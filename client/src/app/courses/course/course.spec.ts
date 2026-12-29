@@ -108,7 +108,9 @@ describe('Course', () => {
   });
 
   it('should log lifecycle and router outlet events', () => {
-    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {
+      /*empty*/
+    });
 
     class DummyLessonComponent {}
     const dummyInstance = new DummyLessonComponent();
