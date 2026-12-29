@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { courseResolver } from './courses/services/course-resolver';
 import { authGuard } from './services/auth-guard';
 import { confirmExitGuard } from './services/confirm-exit-guard';
+import { loginMatcher } from './services/login-matcher';
 
 export const routes: Routes = [
   {
@@ -11,7 +12,7 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'login',
+    matcher: loginMatcher,
     loadComponent: () => import('./login/login').then((m) => m.Login),
   },
   {
