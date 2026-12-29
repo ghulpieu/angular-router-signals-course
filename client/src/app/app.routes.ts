@@ -19,6 +19,11 @@ export const routes: Routes = [
     loadComponent: () => import('./about/about').then((m) => m.About),
   },
   {
+    // Functional Redirect - useful if path names change, but you don't want to break legacy
+    path: 'course-page/:courseUrl',
+    redirectTo: ({ params }) => `/courses/${params['courseUrl']}`,
+  },
+  {
     path: 'courses',
     loadChildren: () => import('./courses/courses.routes').then((m) => m.coursesRoutes),
   },
