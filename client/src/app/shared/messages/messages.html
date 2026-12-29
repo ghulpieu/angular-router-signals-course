@@ -1,11 +1,16 @@
-@if (errors().length && showMessages()) {
+@if (showMessages()) {
   <div class="messages-container" role="alert">
     <div class="messages-body">
-      @for (error of errors(); track error) {
+      @for (error of errors(); track $index) {
         <p class="message-text">{{ error }}</p>
       }
     </div>
-    <button aria-label="Dismiss" class="messages-close" type="button" (click)="onClose()">
+    <button
+      aria-label="Dismiss error messages"
+      class="messages-close"
+      type="button"
+      (click)="onClose()"
+    >
       <span aria-hidden="true" class="material-icons">close</span>
     </button>
   </div>
