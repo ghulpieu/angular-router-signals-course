@@ -1,4 +1,4 @@
-import { Component, inject, linkedSignal } from '@angular/core';
+import { Component, effect, inject, linkedSignal, signal } from '@angular/core';
 
 import { MessagesService } from './messages-service';
 
