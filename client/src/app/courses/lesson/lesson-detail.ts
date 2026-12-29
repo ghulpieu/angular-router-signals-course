@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
 
 import { VideoPlaceholder } from '../../shared/video-placeholder/video-placeholder';
+import { ICaptionsConfig } from '../course/course';
 import { ILessonDetail } from '../model/lesson-detail';
 import { LessonProgressService } from '../services/lesson-progress-service';
 
@@ -15,6 +16,8 @@ import { LessonProgressService } from '../services/lesson-progress-service';
 export class LessonDetail implements OnDestroy {
   private readonly title = inject(Title);
   private readonly progress = inject(LessonProgressService);
+
+  protected readonly captionsConfig = inject(ROUTER_OUTLET_DATA) as Signal<ICaptionsConfig>;
 
   readonly lesson = input<ILessonDetail>();
   readonly courseUrl = input<string>();

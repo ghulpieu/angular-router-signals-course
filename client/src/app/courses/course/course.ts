@@ -9,6 +9,9 @@ import { LessonProgressService } from '../services/lesson-progress-service';
 export interface ICourseOutletData {
   captionsEnabled: boolean;
 }
+export interface ICaptionsConfig {
+  captionsEnabled: boolean;
+}
 
 @Component({
   selector: 'course',
@@ -22,7 +25,10 @@ export class Course implements OnDestroy {
   protected readonly progress: LessonProgressService = inject(LessonProgressService);
 
   protected readonly captionsEnabled = signal(false);
-  protected readonly outletData = computed<ICourseOutletData>(() => ({
+  // protected readonly outletData = computed<ICourseOutletData>(() => ({
+  //   captionsEnabled: this.captionsEnabled(),
+  // }));
+  protected readonly captionsConfig = computed<ICaptionsConfig>(() => ({
     captionsEnabled: this.captionsEnabled(),
   }));
 
