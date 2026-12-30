@@ -4,7 +4,11 @@ import { Observable, of } from 'rxjs';
 
 @Service()
 export class CustomPreloadingStrategy implements PreloadingStrategy {
-  preload(_route: Route, _load: () => Observable<unknown>): Observable<unknown> {
-    return of(null);
+  preload(route: Route, load: () => Observable<unknown>): Observable<unknown> {
+    if (route.data?.['preload']) {
+      return load();
+    } else {
+      return of(null);
+    }
   }
 }

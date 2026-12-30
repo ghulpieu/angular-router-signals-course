@@ -19,7 +19,11 @@ import { CustomPreloadingStrategy } from './services/custom-preloading-strategy'
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(routes, withComponentInputBinding() /*, withDebugTracing */),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withPreloading(CustomPreloadingStrategy) /*, withDebugTracing */,
+    ),
     provideHttpClient(withInterceptorsFromDi()),
   ],
 };

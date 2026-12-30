@@ -14,10 +14,16 @@ export const routes: Routes = [
   {
     matcher: loginMatcher,
     loadComponent: () => import('./login/login').then((m) => m.Login),
+    data: {
+      preload: true,
+    },
   },
   {
     path: 'about',
     loadComponent: () => import('./about/about').then((m) => m.About),
+    data: {
+      preload: true,
+    },
   },
   {
     // Functional Redirect - useful if path names change, but you don't want to break legacy
