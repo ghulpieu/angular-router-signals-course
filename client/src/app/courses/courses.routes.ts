@@ -12,6 +12,11 @@ import { lessonsResolver } from './services/lessons-resolver';
 export const coursesRoutes: Routes = [
   {
     path: '',
+    canMatch: [featureFlagGuard('new-home')],
+    loadComponent: () => import('./home-v2/home-v2').then((m) => m.HomeV2),
+  },
+  {
+    path: '',
     loadComponent: () => import('./home/home').then((m) => m.Home),
   },
   {

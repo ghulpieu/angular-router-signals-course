@@ -100,11 +100,11 @@ describe('Course', () => {
     expect(component['progressPercent']()).toBe(70);
   });
 
-  it('should expose captionsEnabled state through outletData', () => {
-    expect(component['outletData']()).toEqual({ captionsEnabled: false });
+  it('should expose captionsEnabled state through captionsConfig', () => {
+    expect(component['captionsConfig']()).toEqual({ captionsEnabled: false });
 
     component['captionsEnabled'].set(true);
-    expect(component['outletData']()).toEqual({ captionsEnabled: true });
+    expect(component['captionsConfig']()).toEqual({ captionsEnabled: true });
   });
 
   it('should log lifecycle and router outlet events', () => {

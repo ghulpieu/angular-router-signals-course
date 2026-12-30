@@ -1,6 +1,6 @@
 import { Component, effect, inject, input, OnDestroy, Signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router, ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
+import { ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
 
 import { VideoPlaceholder } from '../../shared/video-placeholder/video-placeholder';
 import { ICaptionsConfig } from '../course/course';

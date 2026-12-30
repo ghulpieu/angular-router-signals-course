@@ -6,4 +6,4 @@ import { FeatureFlagService } from './feature-flag-service';
 export const featureFlagGuard =
   (flag: string): CanMatchFn =>
   () =>
-    true;
+    inject(FeatureFlagService).isEnabled(flag);
