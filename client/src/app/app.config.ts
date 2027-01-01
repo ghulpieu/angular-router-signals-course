@@ -22,6 +22,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
+      withViewTransitions(),
       withPreloading(CustomPreloadingStrategy) /*, withDebugTracing */,
     ),
     provideHttpClient(withInterceptorsFromDi()),
