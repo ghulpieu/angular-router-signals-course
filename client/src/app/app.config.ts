@@ -27,6 +27,7 @@ export const appConfig: ApplicationConfig = {
         onSameUrlNavigation: 'reload',
         canceledNavigationResolution: 'computed',
         resolveNavigationPromiseOnError: true,
+        urlUpdateStrategy: 'eager',
       }),
       withComponentInputBinding(),
       // withViewTransitions(),
