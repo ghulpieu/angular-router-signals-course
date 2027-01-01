@@ -31,6 +31,8 @@ import { NgLogo } from './shared/ng-logo/ng-logo';
   ],
 })
 export class App {
+  protected readonly editingCourse = isActive('/courses/edit-course', inject(Router));
+
   readonly auth: AuthService = inject(AuthService);
 
   onActivate(component: unknown): void {

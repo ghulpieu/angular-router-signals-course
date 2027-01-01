@@ -1,6 +1,6 @@
 import { Component, effect, inject, input, OnDestroy, Signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
 
 import { VideoPlaceholder } from '../../shared/video-placeholder/video-placeholder';
 import { ICaptionsConfig } from '../course/course';
@@ -16,6 +16,7 @@ import { LessonProgressService } from '../services/lesson-progress-service';
 export class LessonDetail implements OnDestroy {
   private readonly title = inject(Title);
   private readonly progress = inject(LessonProgressService);
+  private readonly router = inject(Router);
 
   protected readonly captionsConfig = inject(ROUTER_OUTLET_DATA) as Signal<ICaptionsConfig>;
   protected readonly route = inject(ActivatedRoute);
@@ -34,8 +35,11 @@ export class LessonDetail implements OnDestroy {
     });
   }
 
-  reloadLesson(): void {
-    /* empty */
+  async reloadLesson(): Promise<void> {
+    await this.router.navigate(['.'], {
+      relativeTo: this.route,
+      // onSameUrlNavigation: 'reload',
+    });
   }
 
   ngOnDestroy(): void {

@@ -6,12 +6,12 @@ import {
   RedirectCommand,
   Router,
   withComponentInputBinding,
-  withDebugTracing,
+  // withDebugTracing,
   withInMemoryScrolling,
   withNavigationErrorHandler,
   withPreloading,
   withRouterConfig,
-  withViewTransitions,
+  // withViewTransitions,
 } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -21,9 +21,23 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(
       routes,
+      // withDebugTracing(),
+      withRouterConfig({
+        //defaultQueryParamsHandling: 'merge',
+        onSameUrlNavigation: 'reload',
+      }),
       withComponentInputBinding(),
-      withViewTransitions(),
-      withPreloading(CustomPreloadingStrategy) /*, withDebugTracing */,
+      // withViewTransitions(),
+      withPreloading(CustomPreloadingStrategy),
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled',
+        scrollPositionRestoration: 'enabled', // Does not seem to work, default browser works
+      }),
+      withNavigationErrorHandler((error: NavigationError) => {
+        console.log('Navigationerr:', error);
+        const router = inject(Router);
+        return new RedirectCommand(router.parseUrl('/page-not-found'));
+      }),
     ),
     provideHttpClient(withInterceptorsFromDi()),
   ],
