@@ -25,6 +25,8 @@ export const appConfig: ApplicationConfig = {
       withRouterConfig({
         //defaultQueryParamsHandling: 'merge',
         onSameUrlNavigation: 'reload',
+        canceledNavigationResolution: 'computed',
+        resolveNavigationPromiseOnError: true,
       }),
       withComponentInputBinding(),
       // withViewTransitions(),
@@ -33,11 +35,12 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
         scrollPositionRestoration: 'enabled', // Does not seem to work, default browser works
       }),
-      withNavigationErrorHandler((error: NavigationError) => {
-        console.log('Navigationerr:', error);
-        const router = inject(Router);
-        return new RedirectCommand(router.parseUrl('/page-not-found'));
-      }),
+      // Causes resolveNavigationPromiseOnError to not work!!!
+      // withNavigationErrorHandler((error: NavigationError) => {
+      //   console.log('Navigationerr:', error);
+      //   const router = inject(Router);
+      //   return new RedirectCommand(router.parseUrl('/page-not-found'));
+      // }),
     ),
     provideHttpClient(withInterceptorsFromDi()),
   ],
