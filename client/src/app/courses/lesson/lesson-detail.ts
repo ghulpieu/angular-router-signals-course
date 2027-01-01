@@ -1,6 +1,6 @@
 import { Component, effect, inject, input, OnDestroy, Signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
+import { ActivatedRoute, ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
 
 import { VideoPlaceholder } from '../../shared/video-placeholder/video-placeholder';
 import { ICaptionsConfig } from '../course/course';
@@ -18,6 +18,7 @@ export class LessonDetail implements OnDestroy {
   private readonly progress = inject(LessonProgressService);
 
   protected readonly captionsConfig = inject(ROUTER_OUTLET_DATA) as Signal<ICaptionsConfig>;
+  protected readonly route = inject(ActivatedRoute);
 
   readonly lesson = input<ILessonDetail>();
   readonly courseUrl = input<string>();

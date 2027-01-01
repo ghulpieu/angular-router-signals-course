@@ -27,7 +27,12 @@
 
       <div class="video-wrapper">
         @if (lesson.first === false) {
-          <a class="nav-btn prev" title="Previous lesson" [routerLink]="['..', lesson.seqNo - 1]">
+          <a
+            class="nav-btn prev"
+            title="Previous lesson"
+            [relativeTo]="route.parent"
+            [routerLink]="['lessons', lesson.seqNo - 1]"
+          >
             <span aria-hidden="true" class="material-icons">chevron_left</span>
           </a>
         }
@@ -44,7 +49,12 @@
         </div>
 
         @if (lesson.last === false) {
-          <a class="nav-btn next" title="Next lesson" [routerLink]="['..', lesson.seqNo + 1]">
+          <a
+            class="nav-btn next"
+            title="Next lesson"
+            [relativeTo]="route.parent"
+            [routerLink]="['lessons', lesson.seqNo + 1]"
+          >
             <span aria-hidden="true" class="material-icons">chevron_right</span>
           </a>
         }
